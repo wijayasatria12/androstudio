@@ -2,16 +2,23 @@ import 'package:flutter/material.dart';
 import 'home_page.dart';
 import 'register_page.dart';
 
-class LoginPage extends StatelessWidget {
-  LoginPage({super.key});
+class LoginPage extends StatefulWidget {
+  const LoginPage({super.key});
 
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
+
+  String namaUser = "";
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xffFFF7F8),
+      backgroundColor: Color(0xffFFF7F8), 
 
       body: Stack(
         children: [
@@ -151,7 +158,7 @@ class LoginPage extends StatelessWidget {
                         controller:
                             emailController,
                         hint:
-                            "Masukkan email",
+                            "Masukkan Email",
                         icon:
                             Icons.email_outlined,
                       ),
@@ -197,11 +204,12 @@ class LoginPage extends StatelessWidget {
                           onPressed:(){
 
                             Navigator.push(
-                              context,
+                              context,  
                               MaterialPageRoute(
                                 builder: (_) => HomePage(
-                                  nama: emailController.text,
-                                ),
+                                  nama: namaUser,
+                                  email: emailController.text,
+                                )
                               ),
                             );
 
@@ -358,18 +366,23 @@ class LoginPage extends StatelessWidget {
                       SizedBox(height:25),
 
                       GestureDetector(
-                        onTap:(){
+                        onTap: () async {
 
-                          Navigator.push(
+                          final data = await Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder:
-                                  (_) =>
-                                      RegisterPage(),
+                              builder: (_) => RegisterPage(),
                             ),
                           );
 
+                          if (data != null) {
+                            setState(() {
+                              emailController.text = data["email"];
+                              namaUser = data["nama"];
+                            });
+                          }
                         },
+                      
 
                         child: RichText(
                           text: TextSpan(

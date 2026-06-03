@@ -268,7 +268,12 @@ class RegisterPage extends StatelessWidget {
                             }
 
                             Navigator.pop(
-                                context);
+                              context,
+                              {
+                                "nama": namaController.text,
+                                "email": emailController.text,
+                              },
+                            );
 
                           },
 

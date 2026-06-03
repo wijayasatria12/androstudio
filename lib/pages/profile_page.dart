@@ -1,12 +1,35 @@
 import 'package:flutter/material.dart';
+import 'edit_profile_page.dart';
+import 'ubah_password_page.dart';
+import 'app_info_page.dart';
+import 'login_page.dart';
 
-class ProfilePage extends StatelessWidget {
+class ProfilePage extends StatefulWidget {
   final String nama;
+  final String email;
 
   const ProfilePage({
     super.key,
     required this.nama,
+    required this.email,
   });
+
+  @override
+  State<ProfilePage> createState() => _ProfilePageState();
+}
+
+      class _ProfilePageState extends State<ProfilePage> {
+
+  late String nama;
+  late String email;
+
+  @override
+  void initState() {
+    super.initState();
+
+    nama = widget.nama;
+    email = widget.email;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -54,25 +77,25 @@ class ProfilePage extends StatelessWidget {
                   Column(
                     crossAxisAlignment:
                         CrossAxisAlignment.start,
-                    children: const [
+                    children: [
 
-                      Text(
-                        "Furab💜",
-                        style: TextStyle(
+                     Text(
+                        nama,
+                        style: const TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
 
-                      SizedBox(height: 4),
+                      const SizedBox(height: 4),
 
-                      Text(
-                        "Fujiservisyok",
-                        style: TextStyle(
-                          color: Colors.grey,
-                          fontSize: 14,
-                        ),
+                    Text(
+                      email,
+                      style: const TextStyle(
+                        color: Colors.grey,
+                        fontSize: 14,
                       ),
+                    ),
                     ],
                   ),
                 ],
@@ -81,26 +104,59 @@ class ProfilePage extends StatelessWidget {
               const SizedBox(height: 35),
 
               profileMenu(
-                icon: Icons.edit_outlined,
-                title: "Edit Profile",
-                onTap: () {},
-              ),
+  icon: Icons.edit_outlined,
+  title: "Edit Profile",
+  onTap: () async {
+
+    final hasil = await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => EditProfilePage(
+          nama: nama,
+          email: email,
+        ),
+      ),
+    );
+
+    if (hasil != null) {
+      setState(() {
+        nama = hasil["nama"];
+        email = hasil["email"];
+      });
+    }
+
+  },
+),
 
               const SizedBox(height: 12),
 
               profileMenu(
-                icon: Icons.lock_outline,
-                title: "Ubah Kata Sandi",
-                onTap: () {},
-              ),
+                  icon: Icons.lock_outline,
+                  title: "Ubah Kata Sandi",
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const UbahPasswordPage(),
+                      ),
+                    );
+                  },
+                ),
 
               const SizedBox(height: 12),
 
               profileMenu(
-                icon: Icons.info_outline,
-                title: "App Informasi",
-                onTap: () {},
-              ),
+                  icon: Icons.info_outline,
+                  title: "App Informasi",
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const AppInfoPage(),
+                      ),
+                    );
+                  },
+                ),
 
               const SizedBox(height: 12),
 
@@ -141,12 +197,17 @@ class ProfilePage extends StatelessWidget {
                             ),
                             onPressed: () {
 
-                              Navigator.pop(
-                                  context);
+  Navigator.pop(context); // tutup dialog dulu
 
-                              // nanti arahkan ke login
+  Navigator.pushAndRemoveUntil(
+    context,
+    MaterialPageRoute(
+      builder: (_) => LoginPage(),
+    ),
+    (route) => false,
+  );
 
-                            },
+},
                             child:
                                 const Text(
                               "Keluar",
